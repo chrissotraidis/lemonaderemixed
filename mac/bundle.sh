@@ -48,7 +48,12 @@ PY_SHA=8d3f33be9eb810f23c102f08475af2854e50484b8e4e06275e937be61ce3d2fb
 fetch() {  # fetch URL FILE SHA256: download once into the cache, always verify
   if [ ! -f "$CACHE/$2" ] || ! echo "$3  $CACHE/$2" | shasum -a 256 -c - >/dev/null 2>&1; then
     echo "Downloading $2"
-    curl -fsSL --retry 3 -o "$CACHE/$2.part" "$1"
+    if ! curl -fsSL --retry 3 -o "$CACHE/$2.part" "$1"; then
+      rm -f "$CACHE/$2.part"
+      echo "Couldn't download $2 from $1"
+      echo "Try again later, or download it yourself and put it in mac/$CACHE/ (SHA-256 $3)."
+      exit 1
+    fi
     mv "$CACHE/$2.part" "$CACHE/$2"
   fi
   echo "$3  $CACHE/$2" | shasum -a 256 -c - >/dev/null || { echo "$2: checksum mismatch"; exit 1; }
