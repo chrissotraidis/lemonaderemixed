@@ -131,6 +131,10 @@ mac/bundle.sh          # builds mac/build/Lemonade Remixed.app
 open "mac/build/Lemonade Remixed.app"
 ```
 
+If a download keeps failing, `bundle.sh` prints the file's address and SHA-256.
+Download it another way, put it in `mac/build/cache/`, and run `bundle.sh`
+again: it uses any cached file whose checksum matches.
+
 On first launch, choose `Setup.exe` and enter the name and key. The game
 installs into the app's own folder in Application Support in about 20 seconds
 and goes straight to the main menu. Saves stay there across updates.
