@@ -31,6 +31,7 @@ original game.
   <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-FF9F0A">
   <img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-8E8E93">
   <img alt="Game data not included" src="https://img.shields.io/badge/game%20data-not%20included-FF453A">
+  <a href="https://discord.gg/xwHfUD2bxW"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
 <p align="center">
